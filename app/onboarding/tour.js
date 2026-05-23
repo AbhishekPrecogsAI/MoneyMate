@@ -29,11 +29,11 @@ const STEPS = [
     body: 'Daily, monthly, and trend charts. Export to CSV or PDF anytime. Your data, your story.',
   },
   {
-    icon: 'cloud-done-outline',
+    icon: 'lock-closed-outline',
     accent: '#45B7D1',
     bg: '#45B7D115',
-    title: 'Optional Drive backup',
-    body: 'Connect Google Drive once and your data follows you across phones. 100% optional — everything works offline.',
+    title: 'Private by design',
+    body: 'All data stays on your phone. Lock with biometric or PIN — no cloud, no accounts, no tracking.',
   },
 ];
 

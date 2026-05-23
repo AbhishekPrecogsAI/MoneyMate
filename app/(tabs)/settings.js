@@ -3,7 +3,6 @@ import { View, Text, Pressable, Alert, ScrollView, Switch, TextInput, Modal } fr
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import DriveSync from '../../components/settings/DriveSync';
 import Button from '../../components/common/Button';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { useTransactionStore } from '../../store/useTransactionStore';
@@ -105,32 +104,59 @@ export default function Settings() {
     }
   };
 
-  const wipeData = () => {
-    Alert.alert('Clear all data?', 'Wipes transactions, budgets and resets settings.', [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Continue',
-        style: 'destructive',
-        onPress: () =>
-          Alert.alert('Really sure?', 'This cannot be undone.', [
-            { text: 'Cancel', style: 'cancel' },
-            {
-              text: 'Wipe',
-              style: 'destructive',
-              onPress: async () => {
-                await clearAllData();
-                await Promise.all([
-                  loadTransactions(),
-                  loadBudgets(),
-                  loadCategories(),
-                  useSettingsStore.getState().loadSettings(),
-                ]);
-                router.replace('/');
-              },
-            },
-          ]),
-      },
+  const performWipe = async () => {
+    await clearAllData();
+    await Promise.all([
+      loadTransactions(),
+      loadBudgets(),
+      loadCategories(),
+      useSettingsStore.getState().loadSettings(),
     ]);
+    router.replace('/');
+  };
+
+  const finalWipeConfirm = () => {
+    Alert.alert(
+      'Really wipe everything?',
+      'This cannot be undone. All transactions, budgets and settings will be erased.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Yes, wipe', style: 'destructive', onPress: performWipe },
+      ]
+    );
+  };
+
+  const exportThenWipe = async () => {
+    try {
+      await exportTransactionsCSV(transactions);
+      Alert.alert(
+        'Backup saved',
+        'CSV exported. You can re-import it later from Settings → Import from CSV.\n\nProceed to wipe data?',
+        [
+          { text: 'Cancel', style: 'cancel' },
+          { text: 'Wipe now', style: 'destructive', onPress: finalWipeConfirm },
+        ]
+      );
+    } catch (e) {
+      Alert.alert('Export failed', e?.message ?? 'Could not export. Wipe cancelled.');
+    }
+  };
+
+  const wipeData = () => {
+    const count = transactions.length;
+    if (count === 0) {
+      finalWipeConfirm();
+      return;
+    }
+    Alert.alert(
+      'Export before wiping?',
+      `You have ${count} transaction${count === 1 ? '' : 's'}. Export them to CSV first — you can re-import any time.`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Wipe without export', style: 'destructive', onPress: finalWipeConfirm },
+        { text: 'Export then wipe', onPress: exportThenWipe },
+      ]
+    );
   };
 
   const togglePin = async (v) => {
@@ -167,10 +193,6 @@ export default function Settings() {
             onPress={() => setShowCurrencies(true)}
           />
         </View>
-
-        {/* Drive */}
-        <SectionTitle>Google Drive</SectionTitle>
-        <DriveSync />
 
         {/* Data */}
         <SectionTitle>Data</SectionTitle>

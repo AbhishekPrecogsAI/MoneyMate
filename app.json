@@ -2,7 +2,7 @@
   "expo": {
     "name": "MoneyMate",
     "slug": "MoneyMate",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "scheme": "moneymate",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -19,20 +19,11 @@
     "android": {
       "package": "com.moneymate.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#6C5CE7",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "intentFilters": [
-        {
-          "action": "VIEW",
-          "category": ["DEFAULT", "BROWSABLE"],
-          "data": {
-            "scheme": "com.googleusercontent.apps.131526246-bnjdc1d80pujgsmi9tbd4g3vqiol3ke0"
-          }
-        }
-      ]
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -45,7 +36,14 @@
       "expo-web-browser",
       "expo-sharing",
       "@react-native-community/datetimepicker",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "MoneyMate needs photo access to attach receipts to your transactions.",
+          "cameraPermission": "MoneyMate needs camera access to capture receipts."
+        }
+      ]
     ],
     "extra": {
       "router": {},

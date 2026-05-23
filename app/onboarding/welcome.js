@@ -7,7 +7,7 @@ import Button from '../../components/common/Button';
 const FEATURES = [
   { icon: 'wallet-outline', label: 'Track every rupee', detail: 'Income, expense, transfers — all offline.' },
   { icon: 'pie-chart-outline', label: 'Budget by category', detail: 'See where money goes, get smart alerts.' },
-  { icon: 'cloud-upload-outline', label: 'Backup to Google Drive', detail: 'Survives reinstalls — your data, your control.' },
+  { icon: 'bar-chart-outline', label: 'Visualize your money', detail: 'Charts, reports, CSV & PDF exports.' },
 ];
 
 export default function Welcome() {
@@ -45,15 +45,8 @@ export default function Welcome() {
           iconRight="arrow-forward"
           onPress={() => router.push('/onboarding/setup')}
         />
-        <Button
-          label="I had this before — restore"
-          icon="cloud-download-outline"
-          variant="ghost"
-          onPress={() => router.push('/onboarding/restore')}
-          className="mt-2"
-        />
-        <View className="mt-2 items-center">
-          <Text className="text-xs text-muted">100% offline. Sync only if you want.</Text>
+        <View className="mt-3 items-center">
+          <Text className="text-xs text-muted">100% offline. Your data, your control.</Text>
         </View>
       </View>
     </SafeAreaView>
