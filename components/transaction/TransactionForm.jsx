@@ -3,29 +3,10 @@ import { View, Text, TextInput, Pressable, ScrollView, Platform, Alert, Image, K
 import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import * as ImagePicker from 'expo-image-picker';
-import * as FileSystem from 'expo-file-system/legacy';
 import Button from '../common/Button';
 import CategoryPicker from './CategoryPicker';
 import { useCategoryStore } from '../../store/useCategoryStore';
 import { useCurrency } from '../../hooks/useCurrency';
-
-const persistImage = async (sourceUri) => {
-  if (!sourceUri) return null;
-  try {
-    const ext = (sourceUri.split('.').pop() || 'jpg').split('?')[0].toLowerCase();
-    const safeExt = ['jpg', 'jpeg', 'png', 'webp', 'heic'].includes(ext) ? ext : 'jpg';
-    const dest = `${FileSystem.documentDirectory}receipts/`;
-    const dirInfo = await FileSystem.getInfoAsync(dest);
-    if (!dirInfo.exists) {
-      await FileSystem.makeDirectoryAsync(dest, { intermediates: true });
-    }
-    const fileUri = `${dest}receipt-${Date.now()}.${safeExt}`;
-    await FileSystem.copyAsync({ from: sourceUri, to: fileUri });
-    return fileUri;
-  } catch (e) {
-    return sourceUri;
-  }
-};
 
 const TYPES = [
   { key: 'expense', label: 'Expense', color: '#FF6B6B' },
@@ -67,15 +48,11 @@ export default function TransactionForm({ initial, onSubmit, onDelete, submitLab
         return;
       }
       const res = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ['images'],
-        quality: 0.5,
-        allowsEditing: false,
-        base64: false,
-        exif: false,
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        quality: 0.6,
       });
       if (res.canceled || !res.assets?.[0]?.uri) return;
-      const stable = await persistImage(res.assets[0].uri);
-      setReceipt(stable);
+      setReceipt(res.assets[0].uri);
     } catch (e) {
       Alert.alert('Could not open gallery', e?.message ?? 'Unknown error');
     }
@@ -89,15 +66,10 @@ export default function TransactionForm({ initial, onSubmit, onDelete, submitLab
         return;
       }
       const res = await ImagePicker.launchCameraAsync({
-        mediaTypes: ['images'],
-        quality: 0.5,
-        allowsEditing: false,
-        base64: false,
-        exif: false,
+        quality: 0.6,
       });
       if (res.canceled || !res.assets?.[0]?.uri) return;
-      const stable = await persistImage(res.assets[0].uri);
-      setReceipt(stable);
+      setReceipt(res.assets[0].uri);
     } catch (e) {
       Alert.alert('Could not open camera', e?.message ?? 'Unknown error');
     }
