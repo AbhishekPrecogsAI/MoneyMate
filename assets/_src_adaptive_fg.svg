@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Safe zone for Android adaptive icon — keep content within central 66% -->
+  <g transform="translate(280 420)">
+    <rect width="464" height="260" rx="48" fill="#ffffff"/>
+    <rect x="40" y="52" width="160" height="16" rx="8" fill="#6C5CE7"/>
+    <rect x="40" y="84" width="100" height="10" rx="5" fill="#A29BFE"/>
+    <rect x="40" y="160" width="64" height="50" rx="10" fill="#F0A500"/>
+  </g>
+
+  <g transform="translate(620 320)">
+    <circle cx="70" cy="70" r="78" fill="#5849C4"/>
+    <circle cx="70" cy="70" r="70" fill="#F0A500"/>
+    <circle cx="70" cy="70" r="62" fill="#FFD66B"/>
+    <text x="70" y="100" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="900" font-size="80" fill="#5849C4">$</text>
+  </g>
+</svg>

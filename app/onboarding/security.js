@@ -19,7 +19,7 @@ export default function Security() {
 
   const completeOnboarding = async () => {
     await setSetting('onboarding_done', 'true');
-    router.replace('/(tabs)/dashboard');
+    router.replace('/onboarding/tour');
   };
 
   const skip = async () => {

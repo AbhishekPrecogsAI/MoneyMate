@@ -3,17 +3,14 @@
     "name": "MoneyMate",
     "slug": "MoneyMate",
     "version": "1.0.0",
-    "scheme": [
-      "moneymate",
-      "com.googleusercontent.apps.131526246-bnjdc1d80pujgsmi9tbd4g3vqiol3ke0"
-    ],
+    "scheme": "moneymate",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#6C5CE7"
     },
     "ios": {
       "supportsTablet": true,
@@ -26,7 +23,16 @@
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "category": ["DEFAULT", "BROWSABLE"],
+          "data": {
+            "scheme": "com.googleusercontent.apps.131526246-bnjdc1d80pujgsmi9tbd4g3vqiol3ke0"
+          }
+        }
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png",

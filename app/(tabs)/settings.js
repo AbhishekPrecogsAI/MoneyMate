@@ -195,6 +195,14 @@ export default function Settings() {
           <PinToggleRow onToggle={togglePin} />
         </View>
 
+        {/* Help */}
+        <SectionTitle>Help</SectionTitle>
+        <ActionRow
+          icon="sparkles-outline"
+          label="Replay intro tour"
+          onPress={() => router.push('/onboarding/tour')}
+        />
+
         {/* About */}
         <SectionTitle>About</SectionTitle>
         <View className="rounded-3xl bg-card p-5">

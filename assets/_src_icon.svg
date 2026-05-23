@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- background -->
+  <rect width="1024" height="1024" fill="#6C5CE7"/>
+
+  <!-- decorative circle top-left -->
+  <circle cx="120" cy="140" r="180" fill="#7A6CF0"/>
+  <circle cx="950" cy="900" r="220" fill="#5849C4"/>
+
+  <!-- Back card (subtle, rotated) -->
+  <g transform="translate(190 330) rotate(-8 332 200)">
+    <rect width="664" height="400" rx="56" fill="#ffffff" fill-opacity="0.18"/>
+  </g>
+
+  <!-- Front card -->
+  <g transform="translate(160 340)">
+    <rect width="704" height="420" rx="68" fill="#ffffff"/>
+    <rect x="64" y="96" width="240" height="22" rx="11" fill="#6C5CE7"/>
+    <rect x="64" y="138" width="160" height="14" rx="7" fill="#A29BFE"/>
+    <rect x="64" y="232" width="100" height="76" rx="14" fill="#F0A500"/>
+    <rect x="76" y="244" width="76" height="52" rx="8" fill="#FFD66B"/>
+    <g fill="#2D3436">
+      <circle cx="220" cy="270" r="7"/>
+      <circle cx="246" cy="270" r="7"/>
+      <circle cx="272" cy="270" r="7"/>
+      <circle cx="298" cy="270" r="7"/>
+      <circle cx="340" cy="270" r="7"/>
+      <circle cx="366" cy="270" r="7"/>
+      <circle cx="392" cy="270" r="7"/>
+      <circle cx="418" cy="270" r="7"/>
+      <circle cx="460" cy="270" r="7"/>
+      <circle cx="486" cy="270" r="7"/>
+      <circle cx="512" cy="270" r="7"/>
+      <circle cx="538" cy="270" r="7"/>
+    </g>
+  </g>
+
+  <!-- Coin top-right -->
+  <g transform="translate(680 160)">
+    <circle cx="100" cy="100" r="110" fill="#5849C4"/>
+    <circle cx="100" cy="100" r="100" fill="#F0A500"/>
+    <circle cx="100" cy="100" r="92" fill="#FFD66B"/>
+    <circle cx="100" cy="100" r="80" fill="none" stroke="#F0A500" stroke-width="4"/>
+    <text x="100" y="142" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="900" font-size="130" fill="#5849C4">$</text>
+  </g>
+</svg>

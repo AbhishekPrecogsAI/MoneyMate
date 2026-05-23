@@ -9,8 +9,13 @@ export default function Index() {
 
   useEffect(() => {
     (async () => {
-      const done = await getSetting('onboarding_done');
-      setRoute(done === 'true' ? '/(tabs)/dashboard' : '/onboarding/welcome');
+      const onboarded = await getSetting('onboarding_done');
+      if (onboarded !== 'true') {
+        setRoute('/onboarding/welcome');
+        return;
+      }
+      const tourDone = await getSetting('tour_done');
+      setRoute(tourDone === 'true' ? '/(tabs)/dashboard' : '/onboarding/tour');
     })();
   }, []);
 

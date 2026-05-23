@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- transparent bg; splash bg color comes from app.json -->
+  <g transform="translate(220 360)">
+    <rect width="584" height="340" rx="60" fill="#ffffff"/>
+    <rect x="48" y="68" width="200" height="20" rx="10" fill="#6C5CE7"/>
+    <rect x="48" y="106" width="140" height="12" rx="6" fill="#A29BFE"/>
+    <rect x="48" y="200" width="80" height="60" rx="10" fill="#F0A500"/>
+    <rect x="56" y="208" width="64" height="44" rx="6" fill="#FFD66B"/>
+  </g>
+
+  <g transform="translate(640 250)">
+    <circle cx="90" cy="90" r="100" fill="#6C5CE7" fill-opacity="0.16"/>
+    <circle cx="90" cy="90" r="88" fill="#F0A500"/>
+    <circle cx="90" cy="90" r="80" fill="#FFD66B"/>
+    <text x="90" y="122" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="900" font-size="100" fill="#5849C4">$</text>
+  </g>
+</svg>
