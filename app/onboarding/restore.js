@@ -5,10 +5,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import Button from '../../components/common/Button';
 import {
-  signIn,
   restoreFromDrive,
   confirmRestore,
 } from '../../lib/googleDrive';
+import { useGoogleAuth } from '../../hooks/useGoogleAuth';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { useCategoryStore } from '../../store/useCategoryStore';
 import { useTransactionStore } from '../../store/useTransactionStore';
@@ -18,6 +18,7 @@ export default function Restore() {
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState(null);
   const setSetting = useSettingsStore((s) => s.setSetting);
+  const { signIn } = useGoogleAuth();
 
   const connectAndPreview = async () => {
     try {

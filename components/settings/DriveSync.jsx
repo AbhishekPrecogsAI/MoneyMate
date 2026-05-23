@@ -8,13 +8,13 @@ import { useTransactionStore } from '../../store/useTransactionStore';
 import { useBudgetStore } from '../../store/useBudgetStore';
 import { useCategoryStore } from '../../store/useCategoryStore';
 import {
-  signIn,
   signOut,
   backupToDrive,
   restoreFromDrive,
   confirmRestore,
   checkBackupExists,
 } from '../../lib/googleDrive';
+import { useGoogleAuth } from '../../hooks/useGoogleAuth';
 
 const relative = (iso) => {
   if (!iso) return 'Never';
@@ -38,6 +38,7 @@ export default function DriveSync() {
 
   const connected = settings.drive_connected === 'true';
   const [backupInfo, setBackupInfo] = useState(null);
+  const { signIn, ready: authReady } = useGoogleAuth();
 
   useEffect(() => {
     setConnected(connected);

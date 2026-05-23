@@ -3,11 +3,13 @@
     "name": "MoneyMate",
     "slug": "MoneyMate",
     "version": "1.0.0",
-    "scheme": "moneymate",
+    "scheme": [
+      "moneymate",
+      "com.googleusercontent.apps.131526246-bnjdc1d80pujgsmi9tbd4g3vqiol3ke0"
+    ],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -36,7 +38,14 @@
       "expo-secure-store",
       "expo-web-browser",
       "expo-sharing",
-      "@react-native-community/datetimepicker"
-    ]
+      "@react-native-community/datetimepicker",
+      "expo-font"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "c71fdf71-6c6d-4d5b-9c90-c6d0d245597f"
+      }
+    }
   }
 }
